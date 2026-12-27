@@ -1,0 +1,218 @@
+/* WILL Institutional Unified Motion System (Landing, Login, Wallet, Dashboard WILL AXIS & Terminal)
+   60fps GPU-accelerated (transform/opacity only), cubic-bezier(0.16, 1, 0.3, 1),
+   tactile button feedback, live-dot pulse, arrow nudge, and full prefers-reduced-motion compliance.
+   No chart canvas pixels, live market ticks or order execution targets are slowed down. */
+:root {
+  --will-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --will-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --will-enter: 320ms;
+  --will-follow: 200ms;
+  --will-press: 80ms;
+  --will-stagger: 60ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes will-enter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes will-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes will-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes will-follow-through {
+  from {
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes will-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes will-live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  55% {
+    opacity: 0.85;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes will-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.will-motion-enter {
+  animation: will-enter-in var(--will-enter) var(--will-ease) backwards;
+}
+
+.will-motion-stagger > * {
+  --will-item-index: 0;
+  animation: will-enter-in var(--will-enter) var(--will-ease) backwards;
+  animation-delay: calc(var(--will-item-index) * var(--will-stagger));
+}
+.will-motion-stagger > :nth-child(2) { --will-item-index: 1; }
+.will-motion-stagger > :nth-child(3) { --will-item-index: 2; }
+.will-motion-stagger > :nth-child(4) { --will-item-index: 3; }
+.will-motion-stagger > :nth-child(5) { --will-item-index: 4; }
+.will-motion-stagger > :nth-child(6) { --will-item-index: 5; }
+.will-motion-stagger > :nth-child(7) { --will-item-index: 6; }
+.will-motion-stagger > :nth-child(n+8) { --will-item-index: 7; }
+
+.will-motion-drawer > nav,
+.will-motion-mobile-sheet > :not(:first-child) {
+  animation: will-follow-through var(--will-follow) var(--will-ease) backwards;
+}
+
+.will-motion-modal {
+  animation: will-modal-in 180ms var(--will-ease) backwards;
+}
+
+.will-motion-mobile-sheet {
+  animation: will-sheet-in 200ms var(--will-ease) backwards;
+}
+
+/* Pulsing live status indicator */
+.will-live-dot {
+  animation: will-live-pulse 2.2s var(--will-ease) infinite;
+}
+
+/* Smooth infinite institutional market marquee */
+.will-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: will-marquee-scroll 34s linear infinite;
+}
+.will-marquee-wrap:hover .will-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Arrow ↗ micro-interaction on hover */
+.will-arrow-nudge {
+  display: inline-flex;
+  transition: transform 200ms var(--will-ease);
+}
+:is(a, button):hover > .will-arrow-nudge,
+:is(a, button):hover .will-arrow-nudge {
+  transform: translate3d(2.5px, -2.5px, 0);
+}
+
+/* Global tactile button micro-interactions (excluded from trading terminal for instant chart/order response) */
+:is(.will-official-stage, .will-pro-dashboard) button:not(:disabled),
+.will-hero-terminal[role="button"] {
+  transition:
+    background-color 160ms var(--will-ease),
+    border-color 160ms var(--will-ease),
+    color 160ms var(--will-ease),
+    box-shadow 180ms var(--will-ease),
+    scale 140ms var(--will-ease);
+}
+
+:is(.will-official-stage, .will-pro-dashboard) button:not(:disabled):not([style*="transform"]):active,
+:is(.will-official-stage, .will-pro-dashboard) [data-will-pressed="true"],
+.will-hero-terminal[role="button"]:active {
+  scale: 0.98;
+  transition-duration: 70ms;
+}
+
+:is(.will-official-stage, .will-pro-dashboard, .will-professional-terminal, #root) :is(button, a, [role="button"]):focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.will-pro-dashboard aside {
+  transition-timing-function: var(--will-ease) !important;
+}
+
+.will-axis-login {
+  animation: axis-login-rise 400ms var(--will-ease) both;
+}
+@keyframes axis-login-rise {
+  from {
+    transform: translate3d(0, 16px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .will-motion-enter,
+  .will-motion-stagger > *,
+  .will-pro-order-stack,
+  .will-depth-panel,
+  .will-tape-panel,
+  .will-depth-panel > .will-depth-body,
+  .will-tape-panel > .will-tape-body,
+  .will-motion-drawer > nav,
+  .will-motion-mobile-sheet,
+  .will-motion-mobile-sheet > :not(:first-child),
+  .will-motion-modal,
+  .will-live-dot,
+  .will-marquee-track,
+  .will-axis-login {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    scale: none !important;
+  }
+  :is(.will-official-stage, .will-pro-dashboard, .will-professional-terminal, #root) :is(button, a, [data-will-pressed], aside, .will-arrow-nudge) {
+    transition: none !important;
+    scale: none !important;
+    transform: none !important;
+  }
+}

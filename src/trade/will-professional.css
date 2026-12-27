@@ -1,0 +1,480 @@
+/* WILL visual system: compact, independent institutional trading workstation. */
+.will-professional-terminal {
+  --desk-bg:#0b1220;--desk-panel:#111b29;--desk-card:#142031;
+  --desk-border:#29394d;--desk-text:#dfe7f4;--desk-muted:#93a4bd;
+  --desk-blue:#2563eb; color:var(--desk-text);
+}
+.will-pro-desktop {
+  background:var(--desk-bg);font-family:Inter,"DM Sans",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.will-pro-header {
+  background:#101b2a!important;border-color:var(--desk-border)!important;
+}
+.will-pro-header>div:first-child {gap:8px;min-width:0;}
+.will-pro-header>div:first-child>button{flex-shrink:0}
+.will-pro-header>div:last-child {gap:4px}
+.will-pro-metrics {display:flex;align-items:center;flex:1;min-width:0;justify-content:center;gap:0;}
+.will-pro-metrics>div {display:flex;flex-direction:column;min-width:0;padding:0 12px;border-left:1px solid #29394d;gap:1px;white-space:nowrap;}
+.will-pro-metrics span{font-size:10px;color:var(--desk-muted);line-height:1.1}
+.will-pro-metrics strong{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;color:#eef4ff;line-height:1.2;font-weight:650}
+.will-positive{color:#36c994!important}.will-negative{color:#f16e82!important}
+.will-pro-chart-toolbar {background:#101a28!important;border-color:var(--desk-border)!important;}
+.will-pro-tool-button {border:1px solid #32445c;background:#172536;color:#c7d7ec;padding:4px 8px;border-radius:5px;font-size:11px;white-space:nowrap;cursor:pointer;line-height:18px}
+.will-pro-tool-button:hover,.will-pro-tool-button.is-active {border-color:#4b83ec;color:#fff;background:#2453a333}
+.will-pro-workspace {gap:5px;padding:5px;background:#080f1a}
+.will-pro-chart-stage {border:1px solid var(--desk-border);border-radius:7px;overflow:hidden;background:#0d1522!important;min-width:220px}
+.will-pro-drawing-rail,.will-pro-utility-rail {border:1px solid var(--desk-border)!important;border-radius:6px;background:var(--desk-panel)!important;}
+.will-pro-drawing-rail {overflow:visible}
+.will-pro-history-table {height:clamp(105px,21vh,220px);background:#101927!important}
+.will-pro-history-table th,.will-pro-history-table td {white-space:nowrap;padding-left:7px;padding-right:7px}
+.will-pro-order-stack {display:flex;flex-direction:column;width:clamp(238px,20vw,320px);min-width:0;flex:none;gap:5px;overflow:hidden}
+.will-pro-order-panel{flex:1 1 auto;border:1px solid var(--desk-border);border-radius:7px;overflow:hidden;background:var(--desk-panel)!important;}
+.will-pro-order-fields{scrollbar-width:thin;scrollbar-color:#34475e transparent}
+.will-pro-order-heading,.will-pro-order-footer {background:var(--desk-panel)!important;border-color:var(--desk-border)!important}
+.will-pro-order-heading{border-bottom:2px solid #3663a2!important}
+.will-pro-order-footer button{height:35px}
+.will-pro-tape-toggle {font-size:10px;text-align:center;line-height:19px;min-height:19px;background:#132033;color:#9fb7d8;border:1px solid var(--desk-border);border-radius:4px;cursor:pointer}
+.will-pro-tape-toggle:hover {color:#fff;border-color:#4875b8}
+.will-depth-panel,.will-tape-panel {border:1px solid var(--desk-border);border-radius:7px;background:var(--desk-panel);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
+.will-depth-panel {width:clamp(200px,21.5vw,335px);flex:none;}
+.will-tape-panel {height:clamp(120px,23vh,235px);flex:0 0 auto;}
+.will-flow-heading {height:33px;display:flex;flex:none;align-items:center;justify-content:space-between;padding:0 9px;border-bottom:2px solid #3663a2;font-size:12px;font-weight:650;gap:4px;white-space:nowrap;}
+.will-flow-heading button {color:#9fafc3;font-size:19px;cursor:pointer;line-height:1}
+.will-flow-heading button:hover {color:#fff}
+.will-flow-source {display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid var(--desk-border);color:#97a9c2;padding:5px 8px;font-size:10px}
+.will-flow-status {font-size:9px;color:#e8ad69;white-space:nowrap;font-weight:600}
+.will-flow-status.is-live{color:#39ca99}
+.will-depth-labels,.will-depth-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr) minmax(0,1fr);align-items:center;gap:4px;text-align:center;min-width:0;}
+.will-depth-labels {font-size:9.5px;text-transform:uppercase;color:#a7b8d0;letter-spacing:.03em;background:#152336;padding:5px 4px;flex:none;border-bottom:1px solid var(--desk-border);}
+.will-depth-body,.will-tape-body {flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34475e transparent}
+.will-depth-row {height:21px;border-bottom:1px solid #25344980;font-family:ui-monospace,SFMono-Regular,monospace;font-size:10px;background:#101b29;color:#bac9dd;}
+.will-depth-row:nth-child(2n){background:#142132}
+.will-depth-row strong{font-weight:600;color:#e1eafa;white-space:nowrap}
+.will-depth-row span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:100%;line-height:21px;padding:0 3px;}
+.will-depth-row.ask span:last-child{color:#f29aa7}.will-depth-row.bid span:first-child{color:#5adbb0}
+.will-depth-spread {display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;color:#93b8f5;padding:5px 7px;background:#17335b;border-block:1px solid #4076c8;}
+.will-flow-note {padding:8px;color:#9faec4;font-size:10px;line-height:1.4;border-top:1px solid var(--desk-border)}
+.will-flow-empty{min-height:80px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:15px;color:#a6b7cf;font-size:11px;line-height:1.4}
+.will-flow-empty strong{color:#e3edf9;font-size:12px}
+.will-pro-calendar-stage {background:#0b1421!important}
+.will-pnl-calendar{background:#0b1421!important}
+.will-calendar-inner{max-width:1600px;width:100%;padding:6px 0 18px;}
+.will-calendar-summary{background:#111d2c;border:1px solid #2c3f56;border-radius:10px;}
+.will-calendar-kpis>div{border-radius:5px!important;background:#0b1523!important;border-color:#2f4258!important;}
+.will-calendar-grid{background:#0b1421;border:1px solid #38485b;border-radius:7px;padding:0;}
+.will-calendar-grid-row{gap:1px;background:#354458!important;}
+.will-calendar-grid-row:first-child>div{background:#101d2c}
+.will-calendar-day{min-height:clamp(85px,13vh,142px);padding:9px 4px 12px;align-items:center;justify-content:space-between;color:#d5e1f3;border:0;}
+.will-calendar-neutral{background:#111c2b}.will-calendar-neutral:hover{background:#1a2b42}
+.will-calendar-outside{background:#0b121e;color:#8291a6}
+.will-calendar-profit{background:#12332b}.will-calendar-profit:hover{background:#18453a}
+.will-calendar-loss{background:#39212d}.will-calendar-loss:hover{background:#4b2938}
+.will-calendar-day-value{margin:auto 0;max-width:100%;width:100%}
+.will-calendar-money{font-size:clamp(12px,1.25vw,21px);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.will-calendar-week{background:#142235!important}
+.will-calendar-grid .will-calendar-week>span:first-child{color:#a5bbd6}
+.will-pnl-calendar button:focus-visible{outline:2px solid #93c5fd;outline-offset:-3px}
+.will-tv-analysis-overlay{position:fixed;inset:0;background:#050913e8;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
+.will-tv-analysis-frame{width:min(1600px,100%);height:min(94dvh,960px);display:flex;flex-direction:column;background:#0d1725;border:1px solid #38516f;border-radius:10px;overflow:hidden;}
+.will-tv-analysis-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #324761;color:#edf4ff;}
+.will-tv-analysis-head p{font-size:11px;color:#a6b9d3;margin:4px 0 0;}
+.will-tv-analysis-head button{border:1px solid #3f5d83;border-radius:5px;padding:7px 10px;color:white;font-size:12px;cursor:pointer;white-space:nowrap}
+.will-tv-analysis-frame iframe{width:100%;flex:1;min-height:0;border:0}
+.will-dashboard-welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:4px}
+.will-dashboard-welcome h2{font-size:clamp(24px,2.2vw,34px);font-weight:760;letter-spacing:-.035em;margin:0 0 4px}
+.will-dashboard-welcome p{font-size:13px;line-height:1.5;margin:0}
+.will-dashboard-cta{background:#2563eb;color:#fff;border-radius:7px;padding:11px 16px;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
+.will-dashboard-cta:hover{background:#1d4ed8}
+.will-dashboard-cta:disabled{opacity:.4;cursor:not-allowed}
+.will-dashboard-cta span{margin-left:10px}
+@media(max-width:1500px){.will-pro-metrics>div{padding:0 7px}.will-pro-metrics>div:first-child{display:none}}
+@media(max-width:1280px){.will-pro-metrics>div:nth-child(4){display:none}.will-pro-header>div:last-child>button>span{display:none}}
+@media(max-width:1100px){.will-pro-metrics>div:nth-child(2){display:none}.will-pro-chart-toolbar{gap:2px}.will-pro-tool-button{padding-inline:5px}}
+@media(max-width:767px){.will-calendar-day{min-height:70px;padding:5px 2px}.will-calendar-money{font-size:10px;overflow-wrap:anywhere}.will-calendar-day-value p:last-child{font-size:8px}.will-tv-analysis-overlay{padding:4px}.will-tv-analysis-head{padding:8px;gap:5px}.will-tv-analysis-head button{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.will-professional-terminal,.will-pro-dashboard{animation:none!important}}
+
+/* Institutional graphite workstation: dense controls, thin separators, no neon. */
+.will-professional-terminal{--desk-bg:#111316;--desk-panel:#191c20;--desk-card:#202328;--desk-border:#33373e;--desk-text:#e2e5ea;--desk-muted:#9da4ae;--desk-blue:#4775df}
+.will-pro-desktop{background:#111316;font-family:Inter,"DM Sans",system-ui,sans-serif}
+.will-pro-header{background:#171a1e!important;height:39px!important}
+.will-pro-header>div:first-child{gap:5px}
+.will-pro-metrics>div{border-left-color:#343841;padding:0 10px}
+.will-pro-metrics span{font-size:10px;color:#a3a9b2}
+.will-pro-metrics strong{font-size:11.5px;color:#edf0f3}
+.will-pro-chart-toolbar{height:35px!important;background:#191c20!important}
+.will-pro-tool-button{background:#202329;border:1px solid #3b4048;color:#cbd0d8;border-radius:3px;padding:2px 7px}
+.will-pro-tool-button:hover,.will-pro-tool-button.is-active{background:#303b53;border-color:#657ba7;color:#e8edfa}
+.will-pro-workspace{gap:3px;padding:3px;background:#0d0f12}
+.will-pro-chart-stage{border-radius:3px;border-color:#33373e;background:#111315!important}
+.will-pro-drawing-rail,.will-pro-utility-rail{border-radius:3px;background:#191c20!important}
+.will-pro-drawing-rail button,.will-pro-utility-rail button{border-radius:3px!important}
+.will-pro-history-table{height:clamp(100px,19vh,185px);background:#191c20!important}
+.will-pro-history-table th{background:#1d2025;color:#a8afb9!important;font-size:10px}
+.will-pro-history-table td{font-size:11px}
+.will-pro-history-table tbody tr:hover{background:#262a31}
+.will-pro-order-stack{gap:3px;width:clamp(240px,19.6vw,300px)}
+.will-pro-order-panel,.will-depth-panel,.will-tape-panel{border-radius:3px;background:#191c20!important}
+.will-pro-order-heading,.will-pro-order-footer{background:#1d2025!important;border-color:#33373e!important}
+.will-pro-order-heading{height:30px!important;border-bottom:1px solid #3a3e46!important}
+.will-pro-order-panel button{border-radius:3px!important}
+.will-pro-order-footer button{font-weight:650;height:32px;font-size:11px}
+.will-pro-tape-toggle{background:#1c1f23;border-radius:2px;color:#a9b0bc;border-color:#3e434c}
+.will-flow-heading{height:28px;font-size:11.5px;border-bottom:1px solid #3b3f46;color:#d8dde5;background:#202329}
+.will-flow-source{color:#a9afb9;background:#191c20}
+.will-depth-labels{background:#24272d;color:#afb5bf;border-color:#3b3f46}
+.will-depth-row{background:#171a1e;border-bottom:1px solid #30343b;font-size:10px;height:19px}
+.will-depth-row:nth-child(2n){background:#1d2025}
+.will-depth-row span{line-height:19px}
+.will-depth-spread{background:#262f43;color:#c0cee7;border-block:1px solid #4c648c}
+.will-flow-note{color:#9ba2ac;border-top-color:#363b43}
+.will-flow-empty{color:#a7adb7}.will-flow-empty strong{color:#dce0e5}
+.will-tv-analysis-frame{background:#16181c;border-color:#454a53;border-radius:8px}
+.will-tv-analysis-head{background:#191c20;border-color:#353941}
+.will-pro-calendar-stage,.will-pnl-calendar,.will-calendar-grid{background:#111315!important}
+.will-calendar-summary{background:#191c20;border-color:#3c4149;border-radius:6px}
+.will-calendar-kpis>div{background:#15171a!important;border-color:#3b3f46!important}
+.will-calendar-grid{border:1px solid #42464c;border-radius:3px}
+.will-calendar-grid-row{background:#363a40!important}
+.will-calendar-neutral{background:#171a1e}.will-calendar-outside{background:#121417;color:#747a83}
+.will-calendar-neutral:hover{background:#272c33}
+.will-calendar-profit{background:#183326}.will-calendar-profit:hover{background:#21432f}
+.will-calendar-loss{background:#352225}.will-calendar-loss:hover{background:#46292d}
+.will-calendar-week,.will-calendar-grid-row:first-child>div{background:#202328!important}
+.will-calendar-grid .will-calendar-week>span:first-child{color:#b4b9c1}
+@media (max-width:1280px){.will-pro-metrics>div{padding:0 6px}}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl{background:#191c20!important;border-color:#3a3f47!important}
+.will-dash-pnl-grid{overflow:hidden;border:1px solid #42464c;border-radius:4px}
+.will-dash-pnl-week{gap:1px;background:#383c43}
+.will-dash-pnl> .will-dash-pnl-week{background:transparent}
+.will-dash-pnl-day,.will-dash-pnl-total{min-height:clamp(78px,12vh,126px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:9px 3px;min-width:0;background:#171a1e}
+.will-dash-pnl-value{margin:auto 0;max-width:100%;overflow-wrap:anywhere;font-size:clamp(10px,1.15vw,18px)}
+.will-dash-pnl-profit{background:#183326}.will-dash-pnl-loss{background:#352225}.will-dash-pnl-empty{background:#121417}
+.will-dash-pnl-total{background:#24272d;justify-content:center;gap:7px;font-size:clamp(11px,1.2vw,19px);overflow-wrap:anywhere}
+.will-pro-dashboard[data-will-theme="light"] .will-dash-pnl-week{background:#d1d5db}
+.will-pro-dashboard[data-will-theme="light"] .will-dash-pnl-day,.will-pro-dashboard[data-will-theme="light"] .will-dash-pnl-total{background:#f8fafc}
+.will-pro-dashboard[data-will-theme="light"] .will-dash-pnl-profit{background:#d8f3e4}
+.will-pro-dashboard[data-will-theme="light"] .will-dash-pnl-loss{background:#fbe2e5}
+@media(max-width:767px){.will-dash-pnl-total{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:space-between;padding:8px 10px}.will-dash-pnl-day{min-height:72px;padding:6px 2px}}
+
+/* Independent external liquidity and native indicator workspace. */
+.will-flow-reference{padding:8px 9px;display:grid;gap:5px;background:#252832;border-bottom:1px solid #414650;color:#e0e4eb;font-size:11px}
+.will-flow-reference strong{font-weight:650;color:#e8bf80}
+.will-flow-reference label{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#b2bac8}
+.will-flow-reference select{max-width:130px;background:#16191e;border:1px solid #454a54;border-radius:4px;color:#e8ebf0;padding:4px 6px;font-size:11px}
+.will-flow-reference small{font-size:10px;line-height:1.35;color:#acb3c0}
+.will-flow-source>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.will-depth-body .will-depth-row{height:21px}.will-depth-body .will-depth-row span{line-height:21px}
+.will-indicator-overlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.48);padding:16px;backdrop-filter:blur(2px)}
+.will-indicator-catalog,.will-order-review{background:rgba(12,12,14,0.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;color:#e6e6ea;box-shadow:0 24px 70px rgba(0,0,0,0.82);width:min(690px,100%);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}
+.will-indicator-catalog button,.will-order-review button{cursor:pointer}
+.will-indicator-catalog header{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.will-indicator-catalog h2,.will-order-review h2{font-size:17px;font-weight:650;margin:0;color:#ffffff}
+.will-indicator-catalog header p{font-size:11px;color:#a1a1aa;margin:4px 0 0}
+.will-indicator-catalog header button{padding:4px;color:#a1a1aa}
+.will-indicator-search{margin:14px 18px 10px;border:1px solid rgba(255,255,255,0.10);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;color:#a1a1aa;background:rgba(255,255,255,0.04)}
+.will-indicator-search input{flex:1;min-width:0;outline:none;color:#ffffff;background:transparent;font-size:13px}
+.will-indicator-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 18px 12px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.will-indicator-tabs button{display:inline-flex;align-items:center;gap:3px;padding:6px 8px;border:1px solid transparent;border-radius:6px;color:#a1a1aa;font-size:11px}
+.will-indicator-tabs button[aria-pressed=true]{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.14);color:#ffffff}
+.will-indicator-list{min-height:160px;overflow:auto;padding:0 18px 12px}
+.will-indicator-colheads{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,0.08);color:#8e8e98;font-size:10px;text-transform:uppercase}
+.will-indicator-row{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 83px;gap:5px;align-items:center;min-height:47px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.will-indicator-row:hover{background:rgba(255,255,255,0.04)}
+.will-indicator-row>button{color:#a1a1aa;padding:5px;display:flex;align-items:center;justify-content:center}
+.will-indicator-row>button[aria-pressed=true]:first-child{color:#ebbd65}
+.will-indicator-name{flex-direction:column;align-items:flex-start!important;text-align:left;min-width:0;gap:3px}
+.will-indicator-name strong{font-size:12px;color:#f4f4f5;font-weight:560}
+.will-indicator-name small{font-size:10px;color:#8e8e98}
+.will-indicator-toggle{font-size:11px;gap:3px;border:1px solid rgba(255,255,255,0.12);border-radius:6px;background:rgba(255,255,255,0.05)}
+.will-indicator-toggle.is-active{color:#6dd1af!important;border-color:#367661;background:#16392e}
+.will-indicator-empty{text-align:center;font-size:13px;padding:22px;color:#a1a1aa}
+.will-indicator-catalog footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-top:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.30)}
+.will-indicator-catalog footer button,.will-review-actions button{display:flex;align-items:center;gap:6px;font-size:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:7px;padding:8px 12px;color:#e6e6ea}
+.will-indicator-catalog footer button:last-child{background:#ffffff;color:#0a0a0d;border-color:#ffffff}
+.will-chart-volume-readout{font:10px ui-monospace,monospace}
+.will-chart-quotes{display:flex;gap:5px;align-items:center;margin:3px 0}
+.will-chart-quotes button{display:flex;flex-direction:column;align-items:center;padding:4px 7px;background:#161b21;border-radius:4px;border:1px solid #b64f5d;color:#f47885;min-width:66px;cursor:pointer;font-family:ui-monospace,monospace}
+.will-chart-quotes button:last-child{border-color:#248c78;color:#51d3ad}
+.will-chart-quotes small{font-size:9px}.will-chart-quotes b{font-size:12px}
+.will-order-review{width:min(420px,100%);padding:18px;gap:12px}
+.will-order-review p{font-size:12px;color:#b7c1cf}
+.will-order-review dl{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:12px}
+.will-order-review dd{font:12px ui-monospace,monospace;color:#e5e8ed;text-align:right}
+.will-review-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:520px){.will-indicator-overlay{padding:8px}.will-indicator-catalog header,.will-indicator-catalog footer{padding:12px}.will-indicator-search{margin-inline:12px}.will-indicator-tabs,.will-indicator-list{padding-inline:12px}.will-indicator-row{grid-template-columns:25px minmax(0,1fr) 28px 68px;gap:2px}.will-indicator-name strong{font-size:11px}}
+
+/* WILL Desk — workspace density only. Keep chart preferences, trading state and other pages independent. */
+.will-pro-desktop {
+  --desk-bg:#10151b;--desk-panel:#191f27;--desk-border:#313a46;
+  --desk-muted:#9ca7b6;--desk-text:#e3ebf4;
+  background:var(--desk-bg);
+}
+.will-pro-desktop .will-pro-header{height:36px!important;background:#171e27!important;border-bottom-color:#344251!important;padding-inline:7px;}
+.will-pro-desktop .will-pro-header>div:first-child{gap:5px;}
+.will-pro-desktop .will-pro-metrics{justify-content:flex-start}
+.will-pro-desktop .will-pro-metrics>div{padding-inline:8px}
+.will-pro-desktop .will-pro-chart-toolbar{height:33px!important;background:#141b23!important;padding-inline:5px;gap:4px}
+.will-pro-desktop .will-pro-chart-toolbar>div{gap:3px}
+.will-pro-desktop .will-pro-chart-toolbar button{border-radius:3px!important}
+.will-desk-layout-select{font:inherit;font-size:10.5px;line-height:19px;padding:2px 4px;background:#202b39;color:#dce6f4;border:1px solid #40536e;border-radius:3px;max-width:108px;cursor:pointer}
+.will-desk-layout-select:focus-visible,.will-depth-controls button:focus-visible,.will-depth-controls select:focus-visible{outline:2px solid #7da8e9;outline-offset:1px}
+.will-pro-desktop .will-pro-workspace{padding:2px;gap:2px;background:#0e141b}
+.will-pro-desktop .will-pro-chart-stage{border:1px solid #344353;border-radius:2px}
+.will-pro-desktop .will-pro-drawing-rail,.will-pro-desktop .will-pro-utility-rail{width:32px!important;padding-block:5px;background:#181e27!important;border-radius:2px}
+.will-pro-desktop .will-pro-drawing-rail button,.will-pro-desktop .will-pro-utility-rail button{width:26px!important;height:26px!important}
+.will-pro-desktop .will-pro-history-table{height:clamp(82px,15vh,145px);background:#151b23!important}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-history-table{height:clamp(65px,12vh,110px)}
+.will-pro-desktop .will-pro-order-stack{width:clamp(206px,17.8vw,278px);gap:2px}
+.will-pro-desktop .will-depth-panel{width:clamp(190px,20vw,310px)}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack{width:clamp(190px,15.6vw,244px)}
+.will-pro-desktop[data-desk-layout=wide] .will-depth-panel{width:clamp(172px,16vw,256px)}
+.will-pro-desktop .will-pro-order-panel,.will-pro-desktop .will-depth-panel,.will-pro-desktop .will-tape-panel{border-radius:2px;background:#191f27!important;border-color:#34404f}
+.will-pro-desktop .will-pro-order-heading,.will-pro-desktop .will-flow-heading{height:27px!important;background:#222c38!important;border-bottom:1px solid #3c4a5b!important;padding-inline:7px;font-size:11px}
+.will-pro-desktop .will-pro-order-fields{padding:6px!important;gap:5px!important}
+.will-pro-desktop .will-pro-order-fields .space-y-2>:not([hidden])~:not([hidden]){margin-top:5px!important;margin-bottom:0!important}
+.will-pro-desktop .will-pro-order-fields .gap-2{gap:5px!important}
+.will-pro-desktop .will-pro-order-fields>div:first-child button{padding:5px 7px!important}
+.will-pro-desktop .will-pro-order-fields>div:first-child button div:last-child{font-size:13px!important;line-height:1.15}
+.will-pro-desktop .will-pro-order-fields [class~="h-[36px]"],.will-pro-desktop .will-pro-order-fields [class~="h-[34px]"]{height:29px!important}
+.will-pro-desktop .will-pro-order-fields [class~="h-[28px]"]{height:25px!important}
+.will-pro-desktop .will-pro-order-fields [class~="pb-2"]{padding-bottom:5px!important}
+.will-pro-desktop .will-pro-order-footer{padding:5px 6px!important;background:#1b232d!important}
+.will-pro-desktop .will-pro-order-footer button{height:29px;line-height:1.2}
+.will-pro-desktop .will-tape-panel{height:clamp(103px,26vh,215px)}
+.will-pro-desktop .will-pro-tape-toggle{min-height:17px;line-height:17px;background:#161d26}
+.will-pro-desktop .will-flow-reference{padding:5px 7px;gap:4px;background:#252c35}
+.will-pro-desktop .will-flow-reference small{font-size:9.5px;line-height:1.25}
+.will-pro-desktop .will-flow-source{background:#19222d;padding:4px 6px}
+.will-pro-desktop .will-depth-labels{background:#25303d;padding:4px 3px}
+.will-pro-desktop .will-depth-body .will-depth-row,.will-pro-desktop .will-tape-body .will-depth-row{height:18px;font-size:10px;background:#18212a;border-bottom-color:#303c49}
+.will-pro-desktop .will-depth-body .will-depth-row:nth-child(even),.will-pro-desktop .will-tape-body .will-depth-row:nth-child(even){background:#202936}
+.will-pro-desktop .will-depth-row span,.will-pro-desktop .will-depth-body .will-depth-row span{line-height:18px}
+.will-pro-desktop .will-depth-spread{background:#243c56;color:#b9d4ef;border-block-color:#4e739c;padding:4px 6px}
+.will-depth-controls{display:flex;justify-content:space-between;align-items:center;padding:6px;gap:3px;border-top:1px solid #354456;background:#202a36;font-size:10px;flex:none;color:#c1cddd}
+.will-depth-controls label{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.will-depth-controls select,.will-depth-controls button{padding:3px 5px;border:1px solid #475a71;border-radius:3px;background:#141c26;color:#dce6f3;font:inherit;cursor:pointer}
+.will-depth-controls button:disabled{opacity:.45;cursor:not-allowed}
+.will-pro-desktop .will-flow-note{font-size:9.5px;padding:5px 6px;line-height:1.25;color:#aab5c4}
+@media(max-width:1200px){.will-pro-desktop .will-pro-chart-toolbar>div{gap:1px}.will-desk-layout-select{max-width:86px}.will-pro-desktop .will-pro-chart-toolbar .will-pro-tool-button{padding-inline:4px}.will-pro-desktop .will-pro-metrics>div{padding-inline:5px}}
+@media(max-height:650px){.will-pro-desktop .will-tape-panel{height:clamp(100px,22vh,145px)}.will-pro-desktop .will-pro-history-table{height:clamp(75px,15vh,100px)}.will-pro-desktop .will-pro-drawing-rail button,.will-pro-desktop .will-pro-utility-rail button{height:23px!important}}
+
+/* Wide-chart desk: chart + trade log on the left; all execution/market data tools in one dock. */
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack{width:clamp(244px,24vw,365px);gap:3px;overflow:auto;scrollbar-width:thin}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{flex:1.15 1 0;min-height:175px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{width:100%;flex:1 1 0;min-height:160px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-tape-panel{height:auto;flex:.72 1 0;min-height:98px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-tape-toggle{flex:none}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack[data-order-open=false]>.will-depth-panel{flex:1 1 auto}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack[data-depth-open=false]>.will-pro-order-panel{flex:1 1 auto}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack .will-flow-reference{padding:5px 7px;gap:3px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-history-table{height:clamp(86px,11vh,132px)}
+@media(min-height:850px){.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{min-height:280px}.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{min-height:230px}}
+@media(max-height:650px){.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{min-height:220px}.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{min-height:198px}}
+
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{min-height:238px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{min-height:235px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-tape-panel{min-height:102px}
+@media(min-height:850px){.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{min-height:280px}.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{min-height:255px}}
+
+/* Prioritize readable liquidity rows over explanatory chrome. */
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{flex:1.65 1 0;min-height:295px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-pro-order-panel{flex:1.35 1 0;min-height:230px}
+.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-tape-panel{flex:.75 1 0}
+.will-pro-desktop .will-flow-reference{grid-template-columns:1fr auto;align-items:center}
+.will-pro-desktop .will-flow-reference small{grid-column:1/-1;font-size:9px}
+.will-pro-desktop .will-flow-reference strong{font-size:10px}
+.will-pro-desktop .will-flow-reference label{font-size:10px}
+.will-pro-desktop .will-flow-reference select{padding:2px 4px;font-size:10px}
+.will-pro-desktop .will-flow-note{padding:4px 6px;font-size:9px}
+.will-pro-desktop .will-depth-controls{padding:3px 6px}
+.will-pro-desktop .will-depth-controls select,.will-pro-desktop .will-depth-controls button{padding:2px 4px}
+.will-pro-desktop .will-flow-source,.will-pro-desktop .will-depth-labels{padding-block:2px}
+.will-pro-desktop .will-depth-spread{padding-block:2px}
+@media(max-height:740px){.will-pro-desktop[data-desk-layout=wide] .will-pro-order-stack>.will-depth-panel{min-height:270px}}
+
+/* WILL AXIS • an original chart-first financial workstation */
+.will-pro-desktop{--desk-bg:#080809;--desk-panel:#202125;--desk-border:#35363a;--desk-muted:#a9a9ad;--desk-text:#eeeeef;background:#080809}
+.will-pro-desktop .will-pro-header{height:46px!important;background:#050506!important;border-bottom-color:#28292c!important;gap:9px;padding-inline:10px}
+.will-pro-desktop .will-pro-header>div:first-child{gap:5px}
+.will-pro-desktop .will-pro-header button{border-radius:3px!important}
+.will-pro-desktop .will-pro-metrics{justify-content:flex-end;gap:2px}
+.will-pro-desktop .will-pro-metrics>div{padding-inline:7px}
+.will-pro-desktop .will-pro-metrics>div:first-child{display:flex}
+.will-pro-desktop .will-pro-metrics span{color:#a4a4a8;font-size:9px;text-transform:uppercase}
+.will-pro-desktop .will-pro-metrics strong{font-size:12px}
+.will-axis-head-actions{display:flex;align-items:center;gap:9px;position:relative;white-space:nowrap;color:#bbbcc0}
+.will-axis-head-actions>button,.will-axis-compare-button{padding:3px;color:#b8b9be;cursor:pointer;background:transparent}
+.will-axis-head-actions>button:hover,.will-axis-compare-button:hover{color:#fff;background:#34363a}
+.will-axis-clock{font:600 11px ui-monospace,SFMono-Regular,monospace;color:#eee}
+.will-axis-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:70;min-width:182px;background:#232428;border:1px solid #424348;box-shadow:0 8px 22px #0007;padding:4px;display:grid}
+.will-axis-menu button{text-align:left;padding:8px 10px;color:#e3e4e6;font-size:12px}
+.will-axis-menu button:hover{background:#34363b}
+.will-axis-margin progress{height:5px;width:65px;appearance:none;overflow:hidden;border-radius:2px;background:#37383c}
+.will-axis-margin progress::-webkit-progress-bar{background:#37383c}.will-axis-margin progress::-webkit-progress-value{background:#737c87}.will-axis-margin progress::-moz-progress-bar{background:#737c87}
+.will-axis-tabs{min-height:30px;display:flex;align-items:end;gap:3px;flex:none;padding:3px 8px 0;background:#09090a;border-bottom:1px solid #38393b;overflow-x:auto;scrollbar-width:thin}
+.will-axis-tabs>button{height:26px;padding:4px 9px;color:#a0a0a5;cursor:pointer}
+.will-axis-tab{display:flex;align-items:center;background:#17181a;border:1px solid #2b2c2f;border-bottom:0;border-radius:4px 4px 0 0;flex:none;color:#b3b4b9;height:27px}
+.will-axis-tab.is-active{background:#292b2f;color:#f1f1f2;border-top:2px solid #6f92c4}
+.will-axis-tab button[role=tab]{padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.will-axis-tab button[role=tab] span{font-weight:400;color:#b0b0b5;margin-left:2px}
+.will-axis-tab button:last-child{padding:4px 5px;color:#b3b3b8;cursor:pointer}
+.will-axis-tab button:last-child:hover{color:white;background:#414146}
+.will-axis-execution{display:flex;align-items:center;gap:14px;background:#242528;border-block:1px solid #36373a;min-height:82px;padding:8px 12px;flex:none;overflow-x:auto;scrollbar-width:thin}
+.will-axis-quotes{display:flex;align-items:center;gap:clamp(13px,1.8vw,28px);flex:none}
+.will-axis-quotes>div{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.will-axis-quotes small,.will-axis-trade-controls label span{font-size:10px;font-weight:500;color:#a6a6ac;letter-spacing:.01em}
+.will-axis-quotes strong{font:600 clamp(13px,1.15vw,17px) ui-monospace,SFMono-Regular,monospace;color:#f4f4f4}
+.will-axis-trade-buttons{display:grid;grid-template-columns:repeat(2,minmax(102px,1fr));gap:5px;flex:0 0 auto}
+.will-axis-trade-buttons button{height:30px;border-radius:4px;border:1px solid transparent;font-size:12px;font-weight:650;white-space:nowrap;padding:0 12px;color:white;cursor:pointer}
+.will-axis-trade-buttons .axis-buy{background:#33844b;border-color:#46975b}.will-axis-trade-buttons .axis-buy:hover{background:#40965a}
+.will-axis-trade-buttons .axis-sell{background:#bd3645;border-color:#d14a59}.will-axis-trade-buttons .axis-sell:hover{background:#d04352}
+.will-axis-trade-buttons button:disabled{opacity:.4;cursor:not-allowed}
+.will-axis-trade-controls{display:grid;grid-template-columns:minmax(98px,1fr) minmax(128px,1fr);gap:5px;align-items:center;flex:0 0 auto}
+.will-axis-trade-controls select,.will-axis-trade-controls input,.will-axis-modal-select{background:#101113;border:1px solid #45464a;border-radius:3px;color:#e6e6e9;padding:4px 7px;font-size:11px;height:29px;min-width:0}
+.will-axis-trade-controls select:disabled,.axis-tif button:disabled{opacity:.5;cursor:not-allowed}
+.will-axis-trade-controls .axis-qty{display:flex;align-items:center;gap:5px}
+.will-axis-trade-controls .axis-qty input{width:76px;font-family:ui-monospace,monospace}
+.will-axis-trade-controls .axis-atm{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.axis-atm select{max-width:148px}
+.axis-tif{display:flex;gap:2px}
+.axis-tif button{height:28px;padding:0 10px;background:#111113;color:#a8a8ae;border:1px solid #3e3e43;border-radius:3px;font-size:11px;cursor:pointer}
+.axis-tif button[aria-pressed=true]{background:#44464b;color:white}
+.will-pro-desktop .will-pro-chart-toolbar{background:#1d1e21!important;height:35px!important;border-color:#35363a!important}
+.will-pro-desktop .will-pro-workspace{background:#09090a;padding:1px;gap:1px}
+.will-pro-desktop .will-pro-chart-stage{border-color:#35363a;border-radius:0;background:#000!important}
+.will-pro-desktop .will-pro-drawing-rail,.will-pro-desktop .will-pro-utility-rail{background:#202125!important;border-color:#35363a!important;width:35px!important}
+.will-pro-desktop .will-pro-order-panel,.will-pro-desktop .will-depth-panel,.will-pro-desktop .will-tape-panel{background:#222327!important;border-color:#3a3a3e}
+.will-pro-desktop .will-pro-order-heading,.will-pro-desktop .will-flow-heading{background:#292a2d!important;border-color:#424247!important}
+.will-pro-desktop .will-pro-history-table{background:#161719!important}
+.will-axis-curtain{position:fixed;z-index:999;inset:0;background:#060607;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:#f5f5f7;animation:axis-curtain 1180ms cubic-bezier(.22,1,.36,1) forwards;pointer-events:auto}
+.will-axis-intro-word{display:flex;align-items:center;gap:12px;font-family:Inter,system-ui,sans-serif;animation:axis-name 500ms cubic-bezier(.22,1,.36,1) both;clip-path:inset(0 100% 0 0)}
+.will-axis-intro-word strong{font-size:clamp(24px,4vw,48px);font-weight:700;letter-spacing:.15em;white-space:nowrap}
+.will-axis-intro-caption{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a4a4ab;animation:axis-caption 380ms 190ms cubic-bezier(.22,1,.36,1) both}
+.will-axis-intro-progress{width:120px;height:2px;background:#27282c;overflow:hidden}
+.will-axis-intro-progress::after{content:"";display:block;background:#a6b9d0;width:45%;height:100%;animation:axis-progress 760ms cubic-bezier(.22,1,.36,1) both}
+@keyframes axis-name{from{clip-path:inset(0 100% 0 0);opacity:.5}to{clip-path:inset(0);opacity:1}}
+@keyframes axis-caption{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes axis-progress{from{transform:translateX(-100%)}to{transform:translateX(245%)}}
+@keyframes axis-curtain{0%,63%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.will-pro-desktop .will-axis-modal-select{width:100%}
+@media(max-width:1400px){.will-axis-clock{font-size:10px}.will-axis-margin{display:none!important}.will-pro-desktop .will-pro-metrics>div:first-child{display:none}.will-axis-execution{gap:12px}.will-axis-quotes{gap:14px}}
+@media(max-width:1180px){.will-axis-head-actions{gap:3px}.will-axis-clock{display:none}.will-axis-execution{gap:9px}.will-axis-quotes{gap:9px}.will-axis-quotes strong{font-size:13px}.will-axis-trade-buttons button{padding-inline:6px}.will-axis-trade-controls{gap:4px}.will-axis-trade-controls .axis-qty input{width:60px}.axis-atm select{max-width:104px}}
+@media(prefers-reduced-motion:reduce){.will-axis-curtain,.will-axis-intro-word,.will-axis-intro-caption,.will-axis-intro-progress::after{animation:none!important;clip-path:none!important;transform:none!important}}
+/* WILL AXIS Dashboard: open cardless obsidian surface (#06080C), 1px hairline dividers, vibrant royal blue CTA. */
+.will-pro-dashboard[data-will-theme="dark"]{background:#06080C!important;color:#F3F5F8}
+.will-pro-dashboard[data-will-theme="dark"] aside{background:#06080C!important;border-color:rgba(255,255,255,0.07)!important}
+.will-pro-dashboard[data-will-theme="dark"] header{background:rgba(6,8,12,0.96)!important;border-color:rgba(255,255,255,0.07)!important}
+.will-pro-dashboard[data-will-theme="dark"] nav button[class~="bg-[#2563EB]"]{background:#2563EB!important;border:1px solid rgba(59,130,246,0.55)!important;color:#ffffff!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl{background:transparent!important;border:0!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-grid{border-color:rgba(255,255,255,0.08)!important;border-radius:10px!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-week{background:rgba(255,255,255,0.06)!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-day{background:#090C12!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-empty{background:#06080C!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-profit{background:rgba(16,185,129,0.14)!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-loss{background:rgba(242,54,69,0.14)!important}
+.will-pro-dashboard[data-will-theme="dark"] .will-dash-pnl-total{background:#0B0F17!important}
+.will-pro-dashboard .will-dashboard-cta{background:#2563EB!important;border:1px solid rgba(96,165,250,0.4)!important;border-radius:12px!important;color:#ffffff!important;padding:11px 20px!important;font-size:14px!important;font-weight:650!important;box-shadow:0 8px 24px rgba(37,99,235,0.34)!important;transition:background-color 180ms cubic-bezier(.22,1,.36,1),transform 160ms cubic-bezier(.22,1,.36,1),box-shadow 180ms cubic-bezier(.22,1,.36,1)!important}
+.will-pro-dashboard .will-dashboard-cta:hover{background:#1D4ED8!important;box-shadow:0 10px 28px rgba(37,99,235,0.45)!important}
+@media(prefers-reduced-motion:reduce){.will-pro-dashboard .will-dashboard-cta{transition:none!important}}
+.will-axis-chart-footer{background:#202124!important;border-color:#37383c!important;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.will-axis-chart-footer .will-axis-foot-tools{display:flex;gap:9px;align-items:center;flex:none}
+.will-axis-foot-tools button{display:flex;align-items:center;gap:3px;font-size:10px;color:#b5b6bb;cursor:pointer}
+.will-axis-foot-tools button:hover{color:#fff}.will-axis-foot-tools button:disabled{opacity:.4}
+@media(min-width:1240px) and (max-width:1400px){.will-pro-desktop .will-axis-margin{display:flex!important;padding-inline:4px!important}.will-axis-margin progress{width:48px}.will-pro-desktop .will-pro-metrics>div:nth-child(2){display:none}.will-pro-desktop .will-pro-header>div:last-child>button span{display:none}}
+
+/* WILL AXIS crisp institutional feedback: zero sluggish delays on chart, toolbar, or quotes. */
+.will-pro-desktop .will-axis-execution{background:#22262a;border-block-color:#424951;position:relative}
+.will-axis-trade-buttons .axis-buy:hover{box-shadow:inset 0 1px 0 #a1ebae80,0 2px 9px #071d0c45}
+.will-axis-trade-buttons .axis-sell:hover{box-shadow:inset 0 1px 0 #fbb3ba80,0 2px 9px #31070b45}
+.will-axis-tab.is-active{border-top:2px solid #96b3d8}
+.will-pro-desktop .will-pro-chart-toolbar button:hover,.will-pro-desktop .will-pro-drawing-rail button:hover,.will-pro-desktop .will-pro-utility-rail button:hover{background-color:#343b43!important;border-color:#555e68!important}
+.will-risk-mode-label{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #414a55;background:#1a2028;border-radius:4px;font-size:11px;color:#b0c4dd}
+.will-risk-mode-label>span:first-child{font-weight:650;color:#ebf1f7}
+.will-axis-trade-controls .axis-qty input{font-weight:650;border-color:#62758d;color:#fff}
+.will-axis-risk-preview{display:grid;gap:4px;align-content:center;white-space:nowrap;font:10px ui-monospace,monospace;color:#a9b2bc}
+.will-axis-risk-preview b{color:#e0e6ef;font-size:11px}
+.will-axis-risk-preview .risk-red{color:#e7a1a5}.will-axis-risk-preview .risk-green{color:#9bd5ad}
+.will-pro-dashboard .will-dashboard-overview>div{transition:translate 300ms var(--will-ease),border-color 300ms var(--will-ease),background-color 300ms var(--will-ease),box-shadow 300ms var(--will-ease)!important}
+.will-pro-dashboard .will-dashboard-overview>div:hover{translate:0 -3px;box-shadow:0 12px 28px #0003}
+.will-pro-dashboard .will-dashboard-cta:hover{translate:0 -2px;border-color:#9eb6e1!important;box-shadow:0 5px 14px #0005!important}
+.will-pro-dashboard .will-dashboard-cta{transition:translate 240ms var(--will-ease),background 240ms var(--will-ease),box-shadow 240ms var(--will-ease)}
+.will-pro-dashboard aside button:hover{translate:2px 0}
+.will-pro-dashboard aside button{transition:translate 240ms var(--will-ease),background-color 240ms var(--will-ease),color 240ms var(--will-ease)}
+@media(prefers-reduced-motion:reduce){.will-axis-tab.is-active,.will-axis-price-tick,.will-pro-chart-stage{animation:none!important}.will-pro-dashboard .will-dashboard-overview>div:hover,.will-pro-dashboard .will-dashboard-cta:hover,.will-pro-dashboard aside button:hover{translate:none!important}.will-axis-trade-buttons button,.will-pro-dashboard .will-dashboard-overview>div{transition:none!important}}
+
+
+/* WILL institutional finish: stronger technical icons and restrained imperial accent. */
+.will-pro-desktop .will-pro-drawing-rail,.will-pro-desktop .will-pro-utility-rail{width:42px!important;background:#161a21!important;padding-block:6px!important}
+.will-pro-desktop .will-pro-drawing-rail button,.will-pro-desktop .will-pro-utility-rail button{width:33px!important;height:30px!important}
+.will-pro-desktop .will-pro-drawing-rail button svg,.will-pro-desktop .will-pro-utility-rail button svg{width:21px!important;height:21px!important;stroke-width:1.65}
+.will-pro-desktop .will-pro-chart-toolbar button svg{width:17px;height:17px}
+.will-pro-desktop .will-pro-drawing-rail button:hover,.will-pro-desktop .will-pro-utility-rail button:hover{background:#24334a!important;border-color:#395273!important}
+.will-source-tag{font:600 9px/1.15 ui-monospace,monospace;letter-spacing:.045em;color:#9eb8dc;border:1px solid #30415c;padding:4px 5px;border-radius:3px;white-space:nowrap}
+.will-pro-dashboard[data-will-theme="dark"] .will-dashboard-overview>div{border-color:#283445!important;box-shadow:inset 0 1px 0 #ffffff07}
+.will-pro-dashboard[data-will-theme="dark"] .will-dashboard-overview>div:hover{border-color:#4c6a94!important;box-shadow:0 10px 28px #0004}
+.will-pro-dashboard .will-dashboard-cta{background:#214d89!important;border:1px solid #5173a6!important;transition:background .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}
+.will-pro-dashboard .will-dashboard-cta:hover{background:#2e609d!important}
+@media(max-height:650px){.will-pro-desktop .will-pro-drawing-rail button,.will-pro-desktop .will-pro-utility-rail button{height:24px!important}.will-pro-desktop .will-pro-drawing-rail button svg,.will-pro-desktop .will-pro-utility-rail button svg{height:18px!important;width:18px!important}}
+@media(prefers-reduced-motion:reduce){.will-pro-desktop .will-pro-drawing-rail button,.will-pro-dashboard .will-dashboard-cta{transition:none!important}}
+
+/* WILLVESTIA Unified Translucent Obsidian Design System (#000000 canvas + translucent obsidian glass + #2563EB blue + #22C55E green + #EF4444 crimson) */
+:root {
+  --wv-bg: #000000;
+  --wv-glass: rgba(7, 11, 18, 0.74);
+  --wv-glass-strong: rgba(9, 13, 21, 0.88);
+  --wv-border: rgba(255, 255, 255, 0.10);
+  --wv-border-hover: rgba(255, 255, 255, 0.18);
+  --wv-blue: #0070F3;
+  --wv-blue-2: #2563EB;
+  --wv-cyan: #00D4C8;
+  --wv-red: #EF4444;
+  --wv-icon: #8B949E;
+  --wv-text: #F0F6FC;
+  --wv-muted: #8B949E;
+}
+
+.will-pro-desktop {
+  --desk-bg: #0B0D11;
+  --desk-panel: #10131A;
+  --desk-border: rgba(255, 255, 255, 0.09);
+  --desk-muted: #8B949E;
+  --desk-text: #F0F6FC;
+  background: #0B0D11 !important;
+  color: #F0F6FC !important;
+  font-variant-numeric: tabular-nums;
+}
+.will-pro-desktop .will-pro-workspace {
+  background: #0B0D11 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.will-pro-desktop .will-pro-chart-stage {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #0B0D11 !important;
+  animation: none !important;
+}
+.will-pro-desktop .will-axis-floating-rail {
+  overflow: visible !important;
+  background: #0E1117 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 0 !important;
+}
+.will-professional-terminal .will-axis-square-scroll::-webkit-scrollbar {
+  display: none;
+}
+.will-professional-terminal .will-axis-square-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.wv-glass-panel {
+  background: rgba(7, 11, 18, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+
+

@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background-color: #0D0E12;
+  color: #ffffff;
+  font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.wvt4-terminal-active,
+html.wvt4-terminal-active body,
+html.wvt4-terminal-active #root,
+html.wvt4-terminal-active #terminal-root,
+html.wvt4-terminal-active #trade-root {
+  background-color: #0D0E12 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100vh !important;
+  height: 100lvh !important;
+  overflow: hidden !important;
+}
+
+.wvt4-mobile-bottom-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 22px;
+  padding: 0;
+  margin: 0;
+  z-index: 50;
+  background-color: transparent;
+}
+
+@keyframes willZoomThrough {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(45);
+    opacity: 0;
+  }
+}
+
+@keyframes willZoomCobaltFlash {
+  0% {
+    opacity: 0.95;
+  }
+  15% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.wvt4-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wvt4-intro-stage {
+  width: 120vmax;
+  height: 120vmax;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: willZoomThrough 900ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.wvt4-intro-cobalt-ring {
+  will-change: opacity;
+  animation: willZoomCobaltFlash 900ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wvt4-intro-stage {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+  .wvt4-intro-cobalt-ring {
+    animation: none !important;
+    opacity: 0.9 !important;
+  }
+  .wvt4-intro-overlay {
+    transition: opacity 250ms ease-out !important;
+  }
+}
